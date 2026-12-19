@@ -1,0 +1,31 @@
+{
+  "expo": {
+    "name": "Kemik Avcısı",
+    "slug": "kemik-avcisi",
+    "version": "1.0.0",
+    "orientation": "landscape",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#ffd166",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      }
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "name": "Kemik Avcısı",
+      "shortName": "Kemik Avcısı",
+      "backgroundColor": "#fff3d6"
+    },
+    "backgroundColor": "#fff3d6",
+    "experiments": {
+      "baseUrl": "/kemik-avcisi"
+    }
+  }
+}
