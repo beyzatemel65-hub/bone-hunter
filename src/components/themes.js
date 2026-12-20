@@ -15,6 +15,7 @@ export const THEMES = {
     spike: '#7d8597',
     mover: '#e9c46a',
     hud: '#1d3557',
+    bird: '#e76f51',
   },
   city: {
     sky: '#ffb38a',
@@ -31,6 +32,7 @@ export const THEMES = {
     spike: '#343a40',
     mover: '#f4a261',
     hud: '#3d1f2a',
+    bird: '#264653',
   },
   night: {
     sky: '#2e3a74',
@@ -47,5 +49,6 @@ export const THEMES = {
     spike: '#ff6b6b',
     mover: '#ffd166',
     hud: '#ffffff',
+    bird: '#f4a261',
   },
 };

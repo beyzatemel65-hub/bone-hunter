@@ -1,11 +1,11 @@
-# 🐶 Kemik Avcısı
+# 🐶 Kemik Avcısı (Bone Hunter)
 
 Siyah bir köpeğin, süre bitmeden zorlu parkurlardaki bütün kemikleri toplamaya çalıştığı bir mobil platform oyunu.
 **Expo / React Native** ile yazıldı. iOS, Android ve web tarayıcısında çalışır.
 
-**▶ Tarayıcıda oyna:** https://KULLANICI-ADIN.github.io/kemik-avcisi/
+**▶ Tarayıcıda oyna:** https://beyzatemel65-hub.github.io/bone-hunter/
 
-![Testler](https://github.com/KULLANICI-ADIN/kemik-avcisi/actions/workflows/test.yml/badge.svg)
+![Testler](https://github.com/beyzatemel65-hub/bone-hunter/actions/workflows/test.yml/badge.svg)
 
 <p align="center">
   <img src="docs/screenshots/menu.png" width="49%" alt="Ana menü" />
@@ -17,13 +17,13 @@ Siyah bir köpeğin, süre bitmeden zorlu parkurlardaki bütün kemikleri toplam
 ## Oynanış
 
 - Her bölümde belli bir süre ve parkura dağılmış kemikler var. Amaç, süre bitmeden **bütün kemikleri** toplamak.
-- Dikene değersen ya da boşluğa düşersen son kontrol noktasına dönersin ve **3 saniye** kaybedersin.
+- Dikene ya da havada uçan **kuşlara** çarparsan veya boşluğa düşersen son kontrol noktasına dönersin ve **3 saniye** kaybedersin.
 - Ne kadar çok süre kalırsa o kadar çok yıldız kazanırsın (1–3 ★). Bir bölümü bitirmek sonrakini açar.
 
 | Bölüm | Kemik | Süre | Yenilik |
 |---|---|---|---|
-| 1. Park | 8 | 45 sn | Temel zıplama ve boşluklar |
-| 2. Şehir | 10 | 55 sn | Hareketli platformlar, dikenler |
+| 1. Park | 8 | 45 sn | Temel zıplama, boşluklar, ilk kuş |
+| 2. Şehir | 10 | 55 sn | Hareketli platformlar, dikenler, kuşlar |
 | 3. Gece Parkuru | 12 | 60 sn | Kule tırmanışı, art arda hareketli platformlar |
 
 ### Kontroller
@@ -39,6 +39,7 @@ Parmağı erken kaldırırsan zıplama kısalır, basılı tutarsan köpek daha 
 
 ## Teknik Detaylar
 
+- **Kuşlar:** Belirli bir alanda gidip gelen, kanat çırpan uçan engeller. Konumları zamana bağlı bir fonksiyonla hesaplanıyor, böylece hem oyun mantığı hem çizim aynı formülü kullanıyor.
 - **Kendi fizik motoru:** Yerçekimi, ivmelenme, katı bloklar ve alttan geçilebilen tek yönlü platformlarla AABB çarpışma tespiti. Oyunun daha akıcı hissettirmesi için *coyote time* (kenardan düştükten hemen sonra zıplayabilme), *jump buffer* (yere inmeden az önce basılan zıplamayı hatırlama) ve değişken zıplama yüksekliği var.
 - **Sabit zaman adımlı oyun döngüsü:** `requestAnimationFrame` ile çalışır ve fizik her zaman 1/120 saniyelik adımlarla hesaplanır. Böylece oyun hızlı ve yavaş telefonlarda aynı şekilde davranır.
 - **Mantık ile çizim ayrı:** `src/game/engine.js` React'ten tamamen bağımsız, saf JavaScript. Bu sayede oyun mantığı Node.js'te doğrudan test edilebiliyor.
@@ -61,6 +62,7 @@ src/
     storage.js             İlerleme kaydı
   components/
     Dog.js, Bone.js        Karakter ve kemik çizimleri
+    Bird.js                Uçan kuş engeli
     World.js               Arka plan, zemin, platformlar, dikenler, bayraklar
     themes.js              Bölüm renk paletleri
   screens/
@@ -93,6 +95,7 @@ Bölümler `src/game/levels.js` içinde veri olarak tanımlanır. Yeni bir nesne
   ledges: [ledge(300, 250, 140)],
   movers: [mover(900, 280, 90, 60, 0, 3)],
   spikes: [spikes(650, 4)],
+  birds: [bird(900, 220, 150, 70)],
   checkpoints: [checkpoint(1000)],
   bones: [bone(370, 215)],
 }

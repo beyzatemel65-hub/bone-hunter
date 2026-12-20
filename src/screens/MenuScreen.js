@@ -33,7 +33,7 @@ export default function MenuScreen({ levels, progress, onPlay }) {
         <View style={styles.howTo}>
           <Text style={styles.howToText}>◀ ▶  Ekranın sol yarısı: yürü</Text>
           <Text style={styles.howToText}>⤒  Ekranın sağ yarısı: zıpla (havada bir kez daha)</Text>
-          <Text style={styles.howToText}>⚠  Dikene değmek ya da düşmek: -3 saniye</Text>
+          <Text style={styles.howToText}>⚠  Dikene, kuşa çarpmak ya da düşmek: -3 saniye</Text>
         </View>
       </View>
 

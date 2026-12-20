@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
 import { Platform, Pressable, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
+import Bird from '../components/Bird';
 import Bone from '../components/Bone';
 import Dog from '../components/Dog';
 import { THEMES } from '../components/themes';
 import { Background, Flag, LevelLayer, Mover } from '../components/World';
 import { DOG_W, WORLD_H } from '../game/constants';
-import { createState, starsFor, step } from '../game/engine';
+import { birdPos, createState, starsFor, step } from '../game/engine';
 
 const SUBSTEP = 1 / 120;
 
@@ -158,6 +159,10 @@ export default function GameScreen({ level, levelIndex, hasNext, onExit, onNext,
             <Bone key={i} cx={b.x} cy={b.y + Math.sin(s.t * 3 + i) * 3} scale={scale} rotate={-20 + Math.sin(s.t * 2 + i) * 8} />
           )
         )}
+        {(level.birds || []).map((b, i) => {
+          const p = birdPos(b, s.t);
+          return <Bird key={`bird${i}`} x={p.x} y={p.y} dir={p.dir} t={s.t} scale={scale} color={theme.bird} />;
+        })}
         <Dog
           x={d.x}
           y={d.y}

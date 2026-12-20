@@ -21,7 +21,11 @@ export const DOG_W = 46;
 export const DOG_H = 32;
 
 // Kurallar
-export const BONE_RADIUS = 30;
+export const BONE_RADIUS = 36; // kemiği almak için yaklaşma mesafesi (cömert)
 export const FALL_LIMIT = 520;
 export const HIT_PENALTY = 3; // saniye
 export const INVULN_TIME = 1.2;
+
+// Kuş
+export const BIRD_W = 44;
+export const BIRD_H = 26;

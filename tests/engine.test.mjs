@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { DOG_H, HIT_PENALTY } from '../src/game/constants.js';
-import { createState, starsFor, step } from '../src/game/engine.js';
+import { birdPos, createState, starsFor, step } from '../src/game/engine.js';
 import { LEVELS } from '../src/game/levels.js';
 
 const DT = 1 / 120;
@@ -64,6 +64,27 @@ test('kemik toplanınca sayaç artar', () => {
   step(s, L, {}, DT);
   assert.equal(s.collectedCount, 1);
   assert.equal(s.collected[0], true);
+});
+
+test('kuşa çarpmak süre cezası verir', () => {
+  const L = LEVELS[0];
+  const s = createState(L);
+  run(s, L, {}, 0.5);
+  const b = L.birds[0];
+  const p = birdPos(b, s.t + DT);
+  s.dog.x = p.x;
+  s.dog.y = p.y - 5;
+  const before = s.timeLeft;
+  step(s, L, {}, DT);
+  assert.ok(s.timeLeft < before - HIT_PENALTY + 0.01);
+});
+
+test('kuş kendi alanında gidip gelir', () => {
+  const b = { x: 100, y: 200, range: 150, speed: 60, phase: 0 };
+  for (let t = 0; t < 20; t += 0.1) {
+    const p = birdPos(b, t);
+    assert.ok(p.x >= 100 && p.x <= 250);
+  }
 });
 
 test('yıldızlar kalan süreye göre verilir', () => {

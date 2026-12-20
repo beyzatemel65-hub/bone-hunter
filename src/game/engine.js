@@ -1,7 +1,7 @@
 // Oyun motoru: React'ten bağımsız, saf JavaScript.
 // Ekran çizimi ile oyun mantığını ayırmak test etmeyi kolaylaştırır.
 import {
-  AIR_ACCEL, BONE_RADIUS, COYOTE_TIME, DOG_H, DOG_W, DOUBLE_JUMP_V, FALL_LIMIT,
+  AIR_ACCEL, BIRD_H, BIRD_W, BONE_RADIUS, COYOTE_TIME, DOG_H, DOG_W, DOUBLE_JUMP_V, FALL_LIMIT,
   GRAVITY, GROUND_ACCEL, HIT_PENALTY, INVULN_TIME, JUMP_BUFFER, JUMP_CUT_V,
   JUMP_V, MAX_FALL, RUN_SPEED,
 } from './constants.js';
@@ -10,6 +10,18 @@ const overlap = (a, b) =>
   a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
 
 const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+
+/** Kuşun t anındaki konumu ve yönü. Hem oyun mantığı hem çizim kullanır. */
+export function birdPos(b, t) {
+  const span = b.range * 2;
+  const p = (((t * b.speed + b.phase * b.range) % span) + span) % span;
+  const forward = p < b.range;
+  return {
+    x: forward ? b.x + p : b.x + span - p,
+    y: b.y + Math.sin(t * 3 + b.phase) * 8,
+    dir: forward ? 1 : -1,
+  };
+}
 
 export function createState(level) {
   return {
@@ -162,12 +174,17 @@ export function step(s, level, input, dt) {
     hurt(s);
   } else if (d.invuln <= 0) {
     const hb = { x: d.x + 8, y: d.y + 8, w: DOG_W - 16, h: DOG_H - 8 };
-    for (const sp of level.spikes) {
-      if (overlap(hb, { x: sp.x + 3, y: sp.y + 5, w: sp.w - 6, h: sp.h - 5 })) {
-        hurt(s);
-        break;
-      }
+    // Diken kutusu bilerek küçük tutuldu: sadece sivri uçlara gerçekten değince yanarsın
+    let hit = level.spikes.some((sp) =>
+      overlap(hb, { x: sp.x + 6, y: sp.y + 9, w: sp.w - 12, h: sp.h - 9 })
+    );
+    if (!hit) {
+      hit = (level.birds || []).some((b) => {
+        const p = birdPos(b, s.t);
+        return overlap(hb, { x: p.x + 4, y: p.y + 3, w: BIRD_W - 8, h: BIRD_H - 6 });
+      });
     }
+    if (hit) hurt(s);
   }
 
   // 7) Kontrol noktaları

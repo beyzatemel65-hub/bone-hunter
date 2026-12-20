@@ -12,6 +12,8 @@ const mover = (x, y, w, dx, dy, period, phase = 0) => ({
 });
 const bone = (x, y) => ({ x, y });
 const checkpoint = (x, y = GROUND_Y) => ({ x, y });
+// Kuş: x ile x + range arasında speed hızıyla gidip gelir, hafifçe süzülür
+const bird = (x, y, range, speed, phase = 0) => ({ x, y, range, speed, phase });
 
 export const LEVELS = [
   {
@@ -36,12 +38,12 @@ export const LEVELS = [
       ledge(1200, 170, 130),
       ledge(1700, 250, 130),
       ledge(1900, 175, 130),
-      ledge(2120, 250, 130),
       ledge(2650, 240, 160),
       ledge(2860, 160, 130),
     ],
     movers: [],
-    spikes: [spikes(2250, 4)],
+    spikes: [spikes(2170, 4)],
+    birds: [bird(2450, 215, 150, 60)],
     checkpoints: [checkpoint(1520), checkpoint(2440)],
     bones: [
       bone(330, 215),
@@ -50,7 +52,7 @@ export const LEVELS = [
       bone(1265, 135),
       bone(1590, 265),
       bone(1965, 140),
-      bone(2282, 270),
+      bone(2202, 245),
       bone(2925, 125),
     ],
   },
@@ -74,7 +76,7 @@ export const LEVELS = [
       ledge(220, 250, 120),
       ledge(400, 180, 110),
       ledge(1000, 170, 120),
-      ledge(1550, 240, 110),
+      ledge(1470, 240, 100),
       ledge(1720, 160, 110),
       ledge(1900, 240, 90),
     ],
@@ -82,15 +84,16 @@ export const LEVELS = [
       mover(1190, 300, 90, 60, 0, 3),
       mover(2850, 250, 90, 0, -80, 4),
     ],
-    spikes: [spikes(900, 3), spikes(1600, 5), spikes(2700, 6)],
+    spikes: [spikes(900, 3), spikes(1600, 4), spikes(2700, 5)],
+    birds: [bird(780, 220, 190, 70), bird(3000, 215, 190, 80, 1)],
     checkpoints: [checkpoint(780), checkpoint(1420), checkpoint(2570)],
     bones: [
       bone(280, 215),
       bone(455, 145),
-      bone(925, 275),
+      bone(924, 245),
       bone(1060, 135),
       bone(1235, 250),
-      bone(1640, 275),
+      bone(1632, 245),
       bone(1775, 125),
       bone(2270, 205),
       bone(2895, 135),
@@ -118,7 +121,7 @@ export const LEVELS = [
     ],
     ledges: [
       ledge(1180, 240, 90),
-      ledge(1420, 230, 90),
+      ledge(1350, 200, 80),
       ledge(3000, 230, 100),
     ],
     movers: [
@@ -127,25 +130,26 @@ export const LEVELS = [
       mover(2640, 280, 80, 50, 0, 2.2, 1.5),
     ],
     spikes: [
-      spikes(1200, 8),
-      spikes(1450, 8),
+      spikes(1200, 7),
+      spikes(1490, 4),
       spikes(2950, 4),
       spikes(3150, 4),
     ],
+    birds: [bird(150, 220, 200, 70), bird(3220, 200, 170, 90, 2)],
     checkpoints: [checkpoint(570), checkpoint(1720), checkpoint(2840)],
     bones: [
       bone(480, 260),
       bone(845, 240),
       bone(1225, 205),
-      bone(1290, 270),
-      bone(1465, 195),
-      bone(1580, 270),
+      bone(1290, 250),
+      bone(1390, 165),
+      bone(1522, 245),
       bone(2080, 65),
       bone(2300, 230),
       bone(2500, 125),
-      bone(2982, 270),
+      bone(2982, 245),
       bone(3050, 195),
-      bone(3182, 270),
+      bone(3182, 245),
     ],
   },
 ];
